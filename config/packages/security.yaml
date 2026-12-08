@@ -1,0 +1,19 @@
+security:
+    # Laravel equivalent: a guard + middleware. Here the "user" is the Merchant,
+    # loaded by the SHA-256 hash of the API key sent in the X-API-Key header.
+    providers:
+        merchant_provider:
+            entity:
+                class: App\Entity\Merchant
+                property: apiKeyHash
+
+    firewalls:
+        api:
+            pattern: ^/api
+            stateless: true
+            provider: merchant_provider
+            custom_authenticators:
+                - App\Security\ApiKeyAuthenticator
+
+    access_control:
+        - { path: ^/api, roles: ROLE_MERCHANT }

@@ -1,0 +1,55 @@
+{
+    "name": "imtiaz/multi-merchant-catalogue",
+    "description": "Multi-merchant product catalogue API (Symfony, PHP 8.4, PostgreSQL, Doctrine)",
+    "type": "project",
+    "license": "proprietary",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "require": {
+        "php": ">=8.4",
+        "ext-ctype": "*",
+        "ext-iconv": "*",
+        "ext-pdo_pgsql": "*",
+        "doctrine/dbal": "^4.2",
+        "doctrine/doctrine-bundle": "^2.13 || ^3.0",
+        "doctrine/doctrine-migrations-bundle": "^3.4 || ^4.0",
+        "doctrine/orm": "^3.3",
+        "symfony/console": "^7.4 || ^8.0",
+        "symfony/dotenv": "^7.4 || ^8.0",
+        "symfony/framework-bundle": "^7.4 || ^8.0",
+        "symfony/property-access": "^7.4 || ^8.0",
+        "symfony/property-info": "^7.4 || ^8.0",
+        "symfony/runtime": "^7.4 || ^8.0",
+        "symfony/security-bundle": "^7.4 || ^8.0",
+        "symfony/serializer": "^7.4 || ^8.0",
+        "symfony/validator": "^7.4 || ^8.0",
+        "symfony/yaml": "^7.4 || ^8.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5 || ^12.0",
+        "symfony/browser-kit": "^7.4 || ^8.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "symfony/runtime": true
+        },
+        "sort-packages": true
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": [
+            "@php bin/console doctrine:database:create --env=test --if-not-exists",
+            "@php bin/console doctrine:migrations:migrate --env=test --no-interaction --allow-no-migration",
+            "@php vendor/bin/phpunit"
+        ]
+    }
+}

@@ -1,0 +1,28 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: catalogue
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U app -d catalogue"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      DATABASE_URL: "postgresql://app:app@127.0.0.1:5432/catalogue?serverVersion=16&charset=utf8"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: composer test

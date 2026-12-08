@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: catalogue
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d catalogue"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: dev
+      DATABASE_URL: "postgresql://app:app@db:5432/catalogue?serverVersion=16&charset=utf8"
+    ports:
+      - "8000:8000"
+
+volumes:
+  db-data:
